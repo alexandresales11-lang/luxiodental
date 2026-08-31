@@ -1,0 +1,6 @@
+{
+  "name": "Luxio Dental | Especialistas en Carillas Dentales Polanco",
+  "description": "Clínica de alta estética dental y carillas de porcelana de lujo en Presidente Masaryk, Polanco, CDMX. Transforma tu sonrisa con tecnología de vanguardia y atención personalizada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
