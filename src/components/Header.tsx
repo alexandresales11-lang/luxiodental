@@ -44,8 +44,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenBooking, onOpenSmileTest }
               className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
             <div className="hidden sm:block">
-              <span className="block text-[9px] uppercase tracking-[0.25em] text-[#8C6D37] font-semibold">
-                Presidente Masaryk • Polanco
+              <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-[#C29B38] font-medium transition-colors group-hover:text-[#8C6D37]">
+                Aesthetic Experience
               </span>
             </div>
           </a>
