@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
-import { CLINIC_INFO, FAQS } from '../data/clinicData';
-import { MapPin, Navigation, Car, Clock, ShieldCheck, ChevronDown, ChevronUp, MessageCircle, Phone, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { FAQS, FAQS_EN } from '../data/clinicData';
+import { MapPin, Navigation, Car, Clock, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface ClinicLocationProps {
   onOpenBooking: () => void;
 }
 
 export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking }) => {
+  const { t, language } = useLanguage();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const faqsList = language === 'en' ? FAQS_EN : FAQS;
 
   const handleOpenMaps = () => {
     window.open("https://maps.google.com/?q=Presidente+Masaryk+134+Polanco+CDMX+Mexico", "_blank");
@@ -26,16 +30,16 @@ export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking })
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5EFEB] border border-[#E5D3B3] mb-3">
             <MapPin className="w-3.5 h-3.5 text-[#B89355]" />
             <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8C6D37]">
-              Ubicación Exclusiva
+              {t.location.badge}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury font-normal text-[#1C1917] tracking-tight">
-            Presidente Masaryk 134, Polanco.
+            {t.location.title}
           </h2>
 
           <p className="mt-3 text-base text-[#57534E] font-light">
-            En la avenida más prestigiosa de América Latina. Una clínica diseñada para ofrecerte máxima privacidad y confort.
+            {t.location.description}
           </p>
         </div>
 
@@ -47,7 +51,7 @@ export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking })
             
             <div>
               <span className="text-xs uppercase tracking-widest font-semibold text-[#8C6D37]">
-                Dirección & Concierge
+                {t.location.addressHeader}
               </span>
               <h3 className="text-2xl font-serif-luxury text-[#1C1917] mt-1 mb-4">
                 Luxio Dental Experience
@@ -57,24 +61,24 @@ export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking })
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-[#8C6D37] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-[#1C1917] font-medium">Dirección:</strong>
-                    <span>Presidente Masaryk 134, Polanco V Sección, Miguel Hidalgo, 11560 Ciudad de México, CDMX</span>
+                    <strong className="block text-[#1C1917] font-medium">{language === 'en' ? 'Address:' : 'Dirección:'}</strong>
+                    <span>{t.location.addressValue}</span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <Car className="w-5 h-5 text-[#8C6D37] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-[#1C1917] font-medium">Servicio de Valet Parking:</strong>
-                    <span>Recepción de vehículos privada y estacionamiento seguro en las instalaciones.</span>
+                    <strong className="block text-[#1C1917] font-medium">{t.location.valetHeader}:</strong>
+                    <span>{t.location.valetDesc}</span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
                   <Clock className="w-5 h-5 text-[#8C6D37] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-[#1C1917] font-medium">Horarios de Atención VIP:</strong>
-                    <span>Lunes a Viernes: 9:00 AM - 7:00 PM<br/>Sábados: 9:00 AM - 3:00 PM</span>
+                    <strong className="block text-[#1C1917] font-medium">{t.location.scheduleHeader}:</strong>
+                    <span className="whitespace-pre-line">{t.location.scheduleDesc}</span>
                   </div>
                 </div>
               </div>
@@ -88,7 +92,7 @@ export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking })
                   className="py-2.5 px-3 bg-[#FAF8F5] hover:bg-[#F2ECE4] border border-[#E2D8CC] text-xs font-semibold text-[#1C1917] rounded-md transition-all flex items-center justify-center gap-1.5"
                 >
                   <Navigation className="w-3.5 h-3.5 text-[#8C6D37]" />
-                  <span>Google Maps</span>
+                  <span>{t.location.openGoogleMaps}</span>
                 </button>
 
                 <button
@@ -96,7 +100,7 @@ export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking })
                   className="py-2.5 px-3 bg-[#FAF8F5] hover:bg-[#F2ECE4] border border-[#E2D8CC] text-xs font-semibold text-[#1C1917] rounded-md transition-all flex items-center justify-center gap-1.5"
                 >
                   <Car className="w-3.5 h-3.5 text-[#33CCFF]" />
-                  <span>Abrir en Waze</span>
+                  <span>{t.location.openWaze}</span>
                 </button>
               </div>
 
@@ -104,7 +108,7 @@ export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking })
                 onClick={onOpenBooking}
                 className="w-full py-3.5 bg-[#1C1917] hover:bg-[#8C6D37] text-white text-xs uppercase tracking-widest font-semibold rounded-md transition-all shadow-xs"
               >
-                Agendar Cita en Polanco
+                {t.nav.bookAppointment}
               </button>
             </div>
 
@@ -143,15 +147,15 @@ export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking })
           
           <div className="text-center mb-8">
             <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#8C6D37]">
-              Preguntas Frecuentes
+              {t.location.faqBadge}
             </span>
             <h3 className="text-2xl sm:text-3xl font-serif-luxury font-normal text-[#1C1917] mt-1">
-              Todo lo que necesitas saber antes de tu transformación.
+              {t.location.faqTitle}
             </h3>
           </div>
 
           <div className="space-y-3">
-            {FAQS.map((faq, idx) => {
+            {faqsList.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div 
@@ -188,3 +192,4 @@ export const ClinicLocation: React.FC<ClinicLocationProps> = ({ onOpenBooking })
     </section>
   );
 };
+

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BEFORE_AFTER_CASES, CLINIC_INFO, BeforeAfterCase } from '../data/clinicData';
+import { useLanguage } from '../context/LanguageContext';
 import { Sparkles, ArrowLeftRight, Check, MessageCircle, Eye } from 'lucide-react';
 
 interface BeforeAfterProps {
@@ -10,6 +11,7 @@ export const BeforeAfterSection: React.FC<BeforeAfterProps> = ({ onOpenBooking }
   const [selectedCase, setSelectedCase] = useState<BeforeAfterCase>(BEFORE_AFTER_CASES[0]);
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+  const { t, language } = useLanguage();
 
   const handleSliderMove = (clientX: number, rect: DOMRect) => {
     const x = clientX - rect.left;
@@ -29,7 +31,11 @@ export const BeforeAfterSection: React.FC<BeforeAfterProps> = ({ onOpenBooking }
   };
 
   const handleConsultCase = (caseItem: BeforeAfterCase) => {
-    const msg = encodeURIComponent(`Hola Luxio Dental, vi el "${caseItem.title}" en su página web y me gustaría una valoración para obtener un resultado similar.`);
+    const msg = encodeURIComponent(
+      language === 'en'
+        ? `Hello Luxio Dental, I saw "${caseItem.title}" on your website and would like a consultation to achieve a similar result.`
+        : `Hola Luxio Dental, vi el "${caseItem.title}" en su página web y me gustaría una valoración para obtener un resultado similar.`
+    );
     window.open(`https://wa.me/${CLINIC_INFO.whatsappClean}?text=${msg}`, '_blank');
   };
 
@@ -42,16 +48,16 @@ export const BeforeAfterSection: React.FC<BeforeAfterProps> = ({ onOpenBooking }
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5EFEB] border border-[#E5D3B3] mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#B89355]" />
             <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8C6D37]">
-              Galería de Transformaciones Reales
+              {t.beforeAfter.badge}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury font-normal text-[#1C1917] tracking-tight">
-            Resultados que Hablan por Sí Mismos.
+            {t.beforeAfter.title}
           </h2>
 
           <p className="mt-3 text-base text-[#57534E] font-light">
-            Desliza el cursor para comparar el antes y después de casos tratados exclusivamente por nuestros especialistas en Polanco.
+            {t.beforeAfter.subtitle}
           </p>
         </div>
 
@@ -95,13 +101,13 @@ export const BeforeAfterSection: React.FC<BeforeAfterProps> = ({ onOpenBooking }
                 {/* AFTER Image (Full background) */}
                 <img 
                   src={selectedCase.afterImg} 
-                  alt={`${selectedCase.title} - Después`}
+                  alt={`${selectedCase.title} - ${t.beforeAfter.finalResult}`}
                   className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                 />
                 
                 {/* AFTER Label */}
                 <span className="absolute bottom-4 right-4 z-20 bg-[#1C1917]/85 backdrop-blur-xs text-white text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-sm shadow-xs">
-                  Resultado Final
+                  {t.beforeAfter.finalResult}
                 </span>
 
                 {/* BEFORE Image (Clipped overlay) */}
@@ -111,13 +117,13 @@ export const BeforeAfterSection: React.FC<BeforeAfterProps> = ({ onOpenBooking }
                 >
                   <img 
                     src={selectedCase.beforeImg} 
-                    alt={`${selectedCase.title} - Antes`}
+                    alt={`${selectedCase.title} - ${t.beforeAfter.initialState}`}
                     className="absolute inset-0 w-full h-full object-cover"
                     style={{ width: '100%', maxWidth: 'none', height: '100%' }}
                   />
                   {/* BEFORE Label */}
                   <span className="absolute bottom-4 left-4 z-20 bg-white/90 backdrop-blur-xs text-[#1C1917] text-[11px] font-semibold tracking-wider uppercase px-3 py-1 rounded-sm shadow-xs">
-                    Estado Inicial
+                    {t.beforeAfter.initialState}
                   </span>
                 </div>
 
@@ -136,7 +142,7 @@ export const BeforeAfterSection: React.FC<BeforeAfterProps> = ({ onOpenBooking }
               {/* Slider instruction */}
               <p className="text-center text-xs text-[#78716C] mt-3 flex items-center justify-center gap-1.5">
                 <ArrowLeftRight className="w-3.5 h-3.5 text-[#B89355]" />
-                <span>Desliza para apreciar la microtextura y armonía lograda</span>
+                <span>{t.beforeAfter.dragHint}</span>
               </p>
             </div>
 
@@ -159,19 +165,19 @@ export const BeforeAfterSection: React.FC<BeforeAfterProps> = ({ onOpenBooking }
                 {/* Technical specs grid */}
                 <div className="mt-6 space-y-2.5 pt-4 border-t border-[#EAE3D9]">
                   <div className="flex justify-between items-center text-xs sm:text-sm py-1 border-b border-[#F2ECE4]">
-                    <span className="text-[#78716C]">Piezas restauradas:</span>
+                    <span className="text-[#78716C]">{t.beforeAfter.piecesLabel}:</span>
                     <span className="font-medium text-[#1C1917]">{selectedCase.details.pieces}</span>
                   </div>
                   <div className="flex justify-between items-center text-xs sm:text-sm py-1 border-b border-[#F2ECE4]">
-                    <span className="text-[#78716C]">Material de alta gama:</span>
+                    <span className="text-[#78716C]">{t.beforeAfter.materialLabel}:</span>
                     <span className="font-medium text-[#1C1917]">{selectedCase.details.material}</span>
                   </div>
                   <div className="flex justify-between items-center text-xs sm:text-sm py-1 border-b border-[#F2ECE4]">
-                    <span className="text-[#78716C]">Tonalidad elegida:</span>
+                    <span className="text-[#78716C]">{t.beforeAfter.shadeLabel}:</span>
                     <span className="font-medium text-[#8C6D37] font-semibold">{selectedCase.details.shade}</span>
                   </div>
                   <div className="flex justify-between items-center text-xs sm:text-sm py-1">
-                    <span className="text-[#78716C]">Tiempo de tratamiento:</span>
+                    <span className="text-[#78716C]">{t.beforeAfter.sessionsLabel}:</span>
                     <span className="font-medium text-[#1C1917]">{selectedCase.details.sessions}</span>
                   </div>
                 </div>
@@ -184,14 +190,14 @@ export const BeforeAfterSection: React.FC<BeforeAfterProps> = ({ onOpenBooking }
                   className="w-full py-3.5 bg-[#1C1917] hover:bg-[#8C6D37] text-white text-xs uppercase tracking-widest font-semibold rounded-md transition-all flex items-center justify-center gap-2 shadow-xs"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>Cotizar Caso Similar en WhatsApp</span>
+                  <span>{t.beforeAfter.quoteWhatsapp}</span>
                 </button>
 
                 <button
                   onClick={onOpenBooking}
                   className="w-full py-3 bg-[#FAF8F5] hover:bg-[#F2ECE4] text-[#44403C] border border-[#E2D8CC] text-xs uppercase tracking-widest font-semibold rounded-md transition-all text-center"
                 >
-                  Agendar Valoración Presencial en Polanco
+                  {t.beforeAfter.bookInPerson}
                 </button>
               </div>
 

@@ -1,12 +1,15 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { CLINIC_INFO } from '../data/clinicData';
-import { Instagram, MessageCircle, MapPin, Phone, ShieldCheck, Heart, Sparkles } from 'lucide-react';
+import { Instagram, MessageCircle, MapPin, Phone } from 'lucide-react';
 
 interface FooterProps {
   onOpenBooking: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
+  const { t } = useLanguage();
+
   return (
     <footer className="bg-[#1C1917] text-[#FAF8F5] pt-16 pb-12 border-t border-[#332F2B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,7 +27,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
             
             <p className="text-xs text-[#A8A29E] leading-relaxed max-w-sm">
-              Expertos en Alta Estética dental personalizada con la última tecnología y el mejor material del Mundo en Presidente Masaryk, Polanco, CDMX.
+              {t.footer.description}
             </p>
 
             <div className="flex items-center gap-3 pt-2">
@@ -53,21 +56,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           {/* Quick Links */}
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs uppercase tracking-[0.2em] font-semibold text-[#C8A96E]">
-              Especialidades
+              {t.footer.specialtiesTitle}
             </h4>
             <ul className="space-y-2 text-xs text-[#D6D3D1]">
-              <li><a href="#carillas" className="hover:text-[#C8A96E] transition-colors">Carillas de Porcelana E-Max</a></li>
-              <li><a href="#carillas" className="hover:text-[#C8A96E] transition-colors">Lentes de Contacto No-Prep</a></li>
-              <li><a href="#experiencia" className="hover:text-[#C8A96E] transition-colors">Diseño Digital de Sonrisa 3D</a></li>
-              <li><a href="#calculadora-msi" className="hover:text-[#C8A96E] transition-colors">Financiamiento 12 MSI</a></li>
-              <li><a href="#resultados" className="hover:text-[#C8A96E] transition-colors">Casos Antes y Después</a></li>
+              <li><a href="#carillas" className="hover:text-[#C8A96E] transition-colors">{t.footer.specVeneers}</a></li>
+              <li><a href="#carillas" className="hover:text-[#C8A96E] transition-colors">{t.footer.specNoPrep}</a></li>
+              <li><a href="#experiencia" className="hover:text-[#C8A96E] transition-colors">{t.footer.specDigitalDesign}</a></li>
+              <li><a href="#calculadora-msi" className="hover:text-[#C8A96E] transition-colors">{t.footer.specFinancing}</a></li>
+              <li><a href="#resultados" className="hover:text-[#C8A96E] transition-colors">{t.footer.specBeforeAfter}</a></li>
             </ul>
           </div>
 
           {/* Polanco Concierge Details */}
           <div className="md:col-span-4 space-y-3">
             <h4 className="text-xs uppercase tracking-[0.2em] font-semibold text-[#C8A96E]">
-              Ubicación & Contacto
+              {t.footer.locationContactTitle}
             </h4>
             <p className="text-xs text-[#D6D3D1] leading-relaxed flex items-start gap-2">
               <MapPin className="w-4 h-4 text-[#C8A96E] shrink-0 mt-0.5" />
@@ -86,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               onClick={onOpenBooking}
               className="mt-2 w-full py-2.5 bg-[#8C6D37] hover:bg-[#A17A38] text-white text-xs uppercase tracking-widest font-semibold rounded-md transition-colors"
             >
-              Agendar Cita en Masaryk
+              {t.footer.bookBtn}
             </button>
           </div>
 
@@ -94,11 +97,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#78716C] gap-4">
-          <p>© {new Date().getFullYear()} Luxio Dental Aesthetic Experience. Todos los derechos reservados.</p>
+          <p>© {new Date().getFullYear()} Luxio Dental Aesthetic Experience. {t.footer.rights}</p>
           <div className="flex items-center gap-4 text-[#A8A29E]">
             <span>Presidente Masaryk 134, Polanco, CDMX</span>
             <span>•</span>
-            <span>Aviso de Privacidad</span>
+            <span>{t.footer.privacy}</span>
           </div>
         </div>
 
@@ -106,3 +109,4 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
     </footer>
   );
 };
+

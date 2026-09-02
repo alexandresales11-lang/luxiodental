@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from 'react';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { StatsBar } from './components/StatsBar';
@@ -18,8 +19,9 @@ import { BookingModal } from './components/BookingModal';
 import { CLINIC_INFO } from './data/clinicData';
 import { MessageCircle, Sparkles } from 'lucide-react';
 
-export default function App() {
+function MainApp() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const { t, language } = useLanguage();
 
   const handleOpenBooking = () => {
     setIsBookingOpen(true);
@@ -35,7 +37,11 @@ export default function App() {
   };
 
   const handleDirectWhatsApp = () => {
-    const text = encodeURIComponent("¡Hola Luxio Dental Polanco! Me gustaría solicitar información sobre Carillas Dentales y disponibilidad de citas.");
+    const text = encodeURIComponent(
+      language === 'en'
+        ? "Hello Luxio Dental Polanco! I would like to request info on Porcelain Veneers and appointment availability."
+        : "¡Hola Luxio Dental Polanco! Me gustaría solicitar información sobre Carillas Dentales y disponibilidad de citas."
+    );
     window.open(`https://wa.me/${CLINIC_INFO.whatsappClean}?text=${text}`, '_blank');
   };
 
@@ -103,7 +109,7 @@ export default function App() {
         onClose={handleCloseBooking} 
       />
 
-      {/* Floating Floating WhatsApp Action Button */}
+      {/* Floating WhatsApp Action Button */}
       <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2">
         <button
           onClick={handleDirectWhatsApp}
@@ -112,11 +118,19 @@ export default function App() {
         >
           <MessageCircle className="w-5 h-5 fill-current" />
           <span className="text-xs font-bold tracking-wider hidden sm:inline uppercase">
-            WhatsApp VIP Polanco
+            {t.footer.floatingWhatsapp}
           </span>
         </button>
       </div>
 
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <MainApp />
+    </LanguageProvider>
   );
 }

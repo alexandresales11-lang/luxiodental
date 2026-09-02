@@ -1,7 +1,10 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { Star, ShieldCheck, Award, MapPin } from 'lucide-react';
 
 export const StatsBar: React.FC = () => {
+  const { t } = useLanguage();
+
   return (
     <div className="bg-white border-y border-[#EAE3D9] py-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -13,32 +16,32 @@ export const StatsBar: React.FC = () => {
                 <Star key={i} className="w-3.5 h-3.5 fill-current" />
               ))}
             </div>
-            <div className="text-xl sm:text-2xl font-serif-luxury font-bold text-[#1C1917]">5.0 Estrellas</div>
-            <div className="text-xs uppercase tracking-wider text-[#78716C] mt-0.5">+380 Reseñas Google</div>
+            <div className="text-xl sm:text-2xl font-serif-luxury font-bold text-[#1C1917]">{t.stats.stars}</div>
+            <div className="text-xs uppercase tracking-wider text-[#78716C] mt-0.5">{t.stats.googleReviews}</div>
           </div>
 
           <div className="pt-3 md:pt-0 px-3">
             <div className="flex items-center justify-center text-[#B89355] mb-1">
               <Award className="w-4 h-4" />
             </div>
-            <div className="text-xl sm:text-2xl font-serif-luxury font-bold text-[#1C1917]">+1,500 Sonrisas</div>
-            <div className="text-xs uppercase tracking-wider text-[#78716C] mt-0.5">Transformadas con Éxito</div>
+            <div className="text-xl sm:text-2xl font-serif-luxury font-bold text-[#1C1917]">{t.stats.smilesTransformed}</div>
+            <div className="text-xs uppercase tracking-wider text-[#78716C] mt-0.5">{t.stats.smilesSubtitle}</div>
           </div>
 
           <div className="pt-3 md:pt-0 px-3">
             <div className="flex items-center justify-center text-[#B89355] mb-1">
               <ShieldCheck className="w-4 h-4" />
             </div>
-            <div className="text-xl sm:text-2xl font-serif-luxury font-bold text-[#1C1917]">100% Cerámica</div>
-            <div className="text-xs uppercase tracking-wider text-[#78716C] mt-0.5">E-Max & Feldespática Suiza</div>
+            <div className="text-xl sm:text-2xl font-serif-luxury font-bold text-[#1C1917]">{t.stats.ceramicPurity}</div>
+            <div className="text-xs uppercase tracking-wider text-[#78716C] mt-0.5">{t.stats.ceramicSubtitle}</div>
           </div>
 
           <div className="pt-3 md:pt-0 px-3">
             <div className="flex items-center justify-center text-[#B89355] mb-1">
               <MapPin className="w-4 h-4" />
             </div>
-            <div className="text-xl sm:text-2xl font-serif-luxury font-bold text-[#1C1917]">Polanco CDMX</div>
-            <div className="text-xs uppercase tracking-wider text-[#78716C] mt-0.5">Presidente Masaryk 134</div>
+            <div className="text-xl sm:text-2xl font-serif-luxury font-bold text-[#1C1917]">{t.stats.polancoLocation}</div>
+            <div className="text-xs uppercase tracking-wider text-[#78716C] mt-0.5">{t.stats.polancoAddress}</div>
           </div>
 
         </div>

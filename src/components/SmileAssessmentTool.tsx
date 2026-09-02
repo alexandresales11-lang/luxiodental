@@ -1,21 +1,25 @@
 import React, { useState } from 'react';
-import { SMILE_TEST_QUESTIONS, CLINIC_INFO } from '../data/clinicData';
-import { Sparkles, ArrowRight, RotateCcw, CheckCircle2, MessageCircle, ShieldCheck, Crown } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { SMILE_TEST_QUESTIONS, SMILE_TEST_QUESTIONS_EN, CLINIC_INFO } from '../data/clinicData';
+import { Sparkles, ArrowRight, RotateCcw, MessageCircle, Crown } from 'lucide-react';
 
 interface SmileAssessmentProps {
   onOpenBooking: () => void;
 }
 
-export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBooking }) => {
+export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBooking: _onOpenBooking }) => {
+  const { t, language } = useLanguage();
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<{ [key: string]: string }>({});
   const [isCompleted, setIsCompleted] = useState(false);
+
+  const questions = language === 'en' ? SMILE_TEST_QUESTIONS_EN : SMILE_TEST_QUESTIONS;
 
   const handleSelectOption = (questionId: string, value: string) => {
     const nextAnswers = { ...answers, [questionId]: value };
     setAnswers(nextAnswers);
 
-    if (currentStep < SMILE_TEST_QUESTIONS.length - 1) {
+    if (currentStep < questions.length - 1) {
       setCurrentStep(currentStep + 1);
     } else {
       setIsCompleted(true);
@@ -30,45 +34,63 @@ export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBook
 
   const getRecommendation = () => {
     const goal = answers['goal'] || '';
-    if (goal === 'blanqueamiento') {
+    const isEn = language === 'en';
+
+    if (goal.toLowerCase().includes('blanqueamiento') || goal.toLowerCase().includes('radiant') || goal.toLowerCase().includes('shade')) {
       return {
-        title: "Protocolo de Lentes Cerámicos Ultrafinos BL1",
-        description: "Recomendamos carillas feldespáticas 'No-Prep' de 0.2mm con máxima translucidez para alcanzar un blanco puro y brillante sin desgastar tu esmalte original.",
-        badge: "Mínima Invasión",
-        timeEst: "2 Citas (48 Horas)"
+        title: isEn ? "Ultra-Thin BL1 Ceramic Contact Lenses Protocol" : "Protocolo de Lentes Cerámicos Ultrafinos BL1",
+        description: isEn 
+          ? "We recommend 0.2mm 'No-Prep' feldspathic veneers with maximum optical translucency to achieve a pure, radiant white without reducing natural tooth enamel."
+          : "Recomendamos carillas feldespáticas 'No-Prep' de 0.2mm con máxima translucidez para alcanzar un blanco puro y brillante sin desgastar tu esmalte original.",
+        badge: isEn ? "Minimally Invasive" : "Mínima Invasión",
+        timeEst: isEn ? "2 Appointments (48 Hours)" : "2 Citas (48 Horas)"
       };
-    } else if (goal === 'diastemas') {
+    } else if (goal.toLowerCase().includes('diastemas') || goal.toLowerCase().includes('spaces')) {
       return {
-        title: "Cierre Estético de Diastemas y Armonización",
-        description: "Diseño digital 3D para cerrar los espacios interdentales y alinear el eje facial con proporciones áureas personalizadas.",
-        badge: "Armonía Facial",
-        timeEst: "2 Citas"
+        title: isEn ? "Aesthetic Diastema Closure & Facial Harmonization" : "Cierre Estético de Diastemas y Armonización",
+        description: isEn
+          ? "3D digital smile design to close interdental spaces and align your aesthetic axis with face-guided golden ratios."
+          : "Diseño digital 3D para cerrar los espacios interdentales y alinear el eje facial con proporciones áureas personalizadas.",
+        badge: isEn ? "Facial Harmony" : "Armonía Facial",
+        timeEst: isEn ? "2 Appointments" : "2 Citas"
       };
     } else {
       return {
-        title: "Diseño Digital de Sonrisa Completo E-Max VIP",
-        description: "Rehabilitación estética total con carillas de disilicato de litio E-Max de alta resistencia para perfeccionar forma, color, textura y curvatura de sonrisa.",
-        badge: "Transformación Total",
-        timeEst: "2 a 3 Citas"
+        title: isEn ? "Full E-Max VIP Digital Smile Makeover" : "Diseño Digital de Sonrisa Completo E-Max VIP",
+        description: isEn
+          ? "Comprehensive aesthetic rehabilitation with high-strength E-Max lithium disilicate veneers to perfect shape, shade, microtexture, and smile curvature."
+          : "Rehabilitación estética total con carillas de disilicato de litio E-Max de alta resistencia para perfeccionar forma, color, textura y curvatura de sonrisa.",
+        badge: isEn ? "Total Transformation" : "Transformación Total",
+        timeEst: isEn ? "2 to 3 Appointments" : "2 a 3 Citas"
       };
     }
   };
 
   const handleSendToWhatsApp = () => {
     const rec = getRecommendation();
-    const text = encodeURIComponent(
-      `¡Hola Luxio Dental Polanco! Completé mi Evaluación de Sonrisa en su web:\n\n` +
-      `• Objetivo: ${answers['goal'] || 'Alta Estética'}\n` +
-      `• Piezas de interés: ${answers['pieces'] || 'Evaluación en clínica'}\n` +
-      `• Plazo: ${answers['timeline'] || 'Pronto'}\n` +
-      `• Diagnóstico sugerido: ${rec.title}\n\n` +
-      `Me gustaría agendar mi valoración y mock-up 3D en Presidente Masaryk.`
-    );
+    const isEn = language === 'en';
+    const text = isEn 
+      ? encodeURIComponent(
+        `Hello Luxio Dental Polanco! I completed the Smile Assessment on your website:\n\n` +
+        `• Objective: ${answers['goal'] || 'High Aesthetics'}\n` +
+        `• Targeted teeth: ${answers['pieces'] || 'In-clinic assessment'}\n` +
+        `• Timeline: ${answers['timeline'] || 'Soon'}\n` +
+        `• Suggested Protocol: ${rec.title}\n\n` +
+        `I would like to schedule my evaluation and live 3D mock-up on Presidente Masaryk.`
+      )
+      : encodeURIComponent(
+        `¡Hola Luxio Dental Polanco! Completé mi Evaluación de Sonrisa en su web:\n\n` +
+        `• Objetivo: ${answers['goal'] || 'Alta Estética'}\n` +
+        `• Piezas de interés: ${answers['pieces'] || 'Evaluación en clínica'}\n` +
+        `• Plazo: ${answers['timeline'] || 'Pronto'}\n` +
+        `• Diagnóstico sugerido: ${rec.title}\n\n` +
+        `Me gustaría agendar mi valoración y mock-up 3D en Presidente Masaryk.`
+      );
     window.open(`https://wa.me/${CLINIC_INFO.whatsappClean}?text=${text}`, '_blank');
   };
 
-  const currentQ = SMILE_TEST_QUESTIONS[currentStep];
-  const progressPercent = ((currentStep + 1) / SMILE_TEST_QUESTIONS.length) * 100;
+  const currentQ = questions[currentStep];
+  const progressPercent = ((currentStep + 1) / questions.length) * 100;
 
   return (
     <section id="evaluacion-sonrisa" className="py-20 bg-white border-t border-[#EAE3D9] relative">
@@ -79,16 +101,16 @@ export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBook
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF5EE] border border-[#E5D3B3] mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#B89355]" />
             <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8C6D37]">
-              Evaluación Digital en 60 Segundos
+              {t.smileTest.badge}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-[#1C1917] tracking-tight">
-            Descubre el Tratamiento Ideal para Tu Rostro.
+            {t.smileTest.title}
           </h2>
 
           <p className="mt-2 text-sm text-[#57534E] font-light">
-            Responde 3 breves preguntas para recibir una recomendación estética personalizada por nuestros especialistas.
+            {t.smileTest.description}
           </p>
         </div>
 
@@ -100,8 +122,10 @@ export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBook
               {/* Progress bar */}
               <div className="mb-8">
                 <div className="flex justify-between items-center text-xs text-[#78716C] mb-2 font-medium">
-                  <span>Paso {currentStep + 1} de {SMILE_TEST_QUESTIONS.length}</span>
-                  <span>{Math.round(progressPercent)}% Completado</span>
+                  <span>
+                    {language === 'en' ? `Step ${currentStep + 1} of ${questions.length}` : `Paso ${currentStep + 1} de ${questions.length}`}
+                  </span>
+                  <span>{Math.round(progressPercent)}% {language === 'en' ? 'Completed' : 'Completado'}</span>
                 </div>
                 <div className="w-full h-1.5 bg-[#EAE3D9] rounded-full overflow-hidden">
                   <div 
@@ -139,7 +163,7 @@ export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBook
                     onClick={() => setCurrentStep(currentStep - 1)}
                     className="text-xs text-[#78716C] hover:text-[#1C1917] flex items-center gap-1"
                   >
-                    ← Volver a la pregunta anterior
+                    {language === 'en' ? '← Back to previous question' : '← Volver a la pregunta anterior'}
                   </button>
                 </div>
               )}
@@ -167,15 +191,15 @@ export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBook
               {/* Summary of selections */}
               <div className="bg-white rounded-xl p-4 border border-[#EAE3D9] max-w-md mx-auto mb-6 text-xs text-left space-y-2">
                 <div className="flex justify-between py-1 border-b border-[#F5EFEB]">
-                  <span className="text-[#78716C]">Tu Enfoque:</span>
+                  <span className="text-[#78716C]">{language === 'en' ? 'Your Focus:' : 'Tu Enfoque:'}</span>
                   <span className="font-semibold text-[#1C1917]">{answers['goal']}</span>
                 </div>
                 <div className="flex justify-between py-1 border-b border-[#F5EFEB]">
-                  <span className="text-[#78716C]">Piezas estimadas:</span>
+                  <span className="text-[#78716C]">{language === 'en' ? 'Estimated Teeth:' : 'Piezas estimadas:'}</span>
                   <span className="font-semibold text-[#1C1917]">{answers['pieces']}</span>
                 </div>
                 <div className="flex justify-between py-1">
-                  <span className="text-[#78716C]">Tiempo sugerido:</span>
+                  <span className="text-[#78716C]">{language === 'en' ? 'Suggested Timeline:' : 'Tiempo sugerido:'}</span>
                   <span className="font-semibold text-[#8C6D37]">{getRecommendation().timeEst}</span>
                 </div>
               </div>
@@ -187,20 +211,22 @@ export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBook
                   className="w-full sm:w-auto flex-1 py-3.5 px-6 bg-[#1C1917] hover:bg-[#8C6D37] text-white text-xs uppercase tracking-widest font-semibold rounded-md transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>Enviar Diagnóstico a WhatsApp</span>
+                  <span>{t.smileTest.sendWhatsappBtn}</span>
                 </button>
 
                 <button
                   onClick={handleReset}
                   className="p-3.5 text-[#78716C] hover:text-[#1C1917] border border-[#E2D8CC] rounded-md bg-white hover:bg-[#FAF8F5]"
-                  title="Reiniciar Evaluación"
+                  title={language === 'en' ? 'Retake assessment' : 'Reiniciar Evaluación'}
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
               </div>
 
               <p className="text-[11px] text-[#78716C] mt-4">
-                *Diagnóstico preliminar. La confirmación clínica se realiza mediante escáner intraoral 3D en nuestra clínica de Masaryk.
+                {language === 'en'
+                  ? '*Preliminary diagnosis. Clinical confirmation is performed via 3D intraoral scan at our Masaryk Polanco clinic.'
+                  : '*Diagnóstico preliminar. La confirmación clínica se realiza mediante escáner intraoral 3D en nuestra clínica de Masaryk.'}
               </p>
 
             </div>
@@ -212,3 +238,4 @@ export const SmileAssessmentTool: React.FC<SmileAssessmentProps> = ({ onOpenBook
     </section>
   );
 };
+

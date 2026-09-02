@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { CLINIC_INFO } from '../data/clinicData';
-import { Sparkles, CreditCard, ShieldCheck, Check, MessageCircle, ArrowRight } from 'lucide-react';
+import { CreditCard, Check, MessageCircle } from 'lucide-react';
 
 interface FinancingProps {
   onOpenBooking: () => void;
 }
 
 export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking }) => {
+  const { t, language } = useLanguage();
   // Number of veneers selected
   const [veneersCount, setVeneersCount] = useState<number>(10);
   const pricePerVeneer = 9500; // Reference starting investment in MXN
@@ -16,7 +18,9 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
   const monthlyPayment6 = Math.round(totalInvestment / 6);
 
   const handleWhatsAppFinancing = () => {
-    const text = encodeURIComponent(`Hola Luxio Dental, coticé en su calculadora de 12 MSI para un tratamiento de ${veneersCount} Carillas Dentales ($${monthlyPayment12.toLocaleString('es-MX')} MXN/mes). Deseo más información y agendar.`);
+    const text = language === 'en'
+      ? encodeURIComponent(`Hello Luxio Dental, I calculated financing in your 12 interest-free installments tool for a treatment of ${veneersCount} Dental Veneers ($${monthlyPayment12.toLocaleString('en-US')} MXN/mo). I would like more information and to schedule an evaluation.`)
+      : encodeURIComponent(`Hola Luxio Dental, coticé en su calculadora de 12 MSI para un tratamiento de ${veneersCount} Carillas Dentales ($${monthlyPayment12.toLocaleString('es-MX')} MXN/mes). Deseo más información y agendar.`);
     window.open(`https://wa.me/${CLINIC_INFO.whatsappClean}?text=${text}`, '_blank');
   };
 
@@ -29,16 +33,16 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E5D3B3] mb-3 shadow-xs">
             <CreditCard className="w-3.5 h-3.5 text-[#B89355]" />
             <span className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#8C6D37]">
-              Facilidades de Pago Polanco
+              {t.financing.badge}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury font-normal text-[#1C1917] tracking-tight">
-            Tu Sonrisa Soñada a 12 Meses Sin Intereses.
+            {t.financing.title}
           </h2>
 
           <p className="mt-3 text-base text-[#57534E] font-light">
-            Invierte en tu mejor carta de presentación con mensualidades cómodas y fijas sin costo de financiamiento.
+            {t.financing.description}
           </p>
         </div>
 
@@ -47,7 +51,7 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
           
           {/* Subtle gold badge in top corner */}
           <div className="absolute top-0 right-0 bg-[#8C6D37] text-white text-[10px] uppercase font-bold tracking-widest px-4 py-1 rounded-bl-lg">
-            0% Tasa de Interés
+            {t.financing.zeroInterest}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -57,12 +61,12 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
               
               <div>
                 <label className="block text-xs uppercase tracking-wider font-semibold text-[#8C6D37] mb-2">
-                  1. Selecciona el número aproximado de piezas dentales:
+                  {t.financing.step1Title}
                 </label>
                 
                 {/* Veneer count quick selectors */}
                 <div className="grid grid-cols-4 gap-2 mb-4">
-                  {[4, 6, 8, 10, 12, 16, 20].slice(0, 4).map((cnt) => (
+                  {[4, 6, 8, 10].map((cnt) => (
                     <button
                       key={cnt}
                       onClick={() => setVeneersCount(cnt)}
@@ -72,7 +76,7 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
                           : 'bg-[#FAF8F5] text-[#57534E] border-[#EAE3D9] hover:border-[#C8A96E]'
                       }`}
                     >
-                      {cnt} piezas
+                      {cnt} {t.financing.piecesText}
                     </button>
                   ))}
                 </div>
@@ -88,7 +92,7 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
                           : 'bg-[#FAF8F5] text-[#57534E] border-[#EAE3D9] hover:border-[#C8A96E]'
                       }`}
                     >
-                      {cnt} piezas {cnt === 10 ? '(Recomendado)' : ''}
+                      {cnt} {t.financing.piecesText} {cnt === 10 ? t.financing.recommended : ''}
                     </button>
                   ))}
                 </div>
@@ -96,9 +100,9 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
                 {/* Range slider */}
                 <div className="mt-5">
                   <div className="flex justify-between text-xs text-[#78716C] mb-1">
-                    <span>2 piezas mín.</span>
-                    <span className="font-semibold text-[#1C1917]">{veneersCount} Carillas seleccionadas</span>
-                    <span>20 piezas máx.</span>
+                    <span>{t.financing.minPieces}</span>
+                    <span className="font-semibold text-[#1C1917]">{veneersCount} {t.financing.selectedPieces}</span>
+                    <span>{t.financing.maxPieces}</span>
                   </div>
                   <input 
                     type="range" 
@@ -115,24 +119,24 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
               {/* What is included in this estimate */}
               <div className="bg-[#FAF8F5] rounded-xl p-4 border border-[#EAE3D9] space-y-2">
                 <span className="text-[11px] uppercase tracking-wider font-bold text-[#8C6D37] block">
-                  Todo Incluido en la Experiencia Luxio:
+                  {t.financing.includedTitle}
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#57534E]">
                   <span className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#B89355]" />
-                    Escaneo Intraoral 3D HD
+                    {t.financing.included1}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#B89355]" />
-                    Diseño Digital DSD y Mock-up
+                    {t.financing.included2}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#B89355]" />
-                    Porcelana E-Max / Feldespática
+                    {t.financing.included3}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 text-[#B89355]" />
-                    Garantía clínica por escrito
+                    {t.financing.included4}
                   </span>
                 </div>
               </div>
@@ -144,31 +148,30 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
               
               <div>
                 <span className="text-xs uppercase tracking-[0.25em] font-semibold text-[#8C6D37]">
-                  Tu Mensualidad Estimada
+                  {t.financing.monthlyEstTitle}
                 </span>
 
                 <div className="my-3">
-                  <span className="text-xs text-[#78716C]">12 Pagos Fijos de</span>
+                  <span className="text-xs text-[#78716C]">{t.financing.monthly12Fixed}</span>
                   <div className="text-3xl sm:text-4xl font-serif-luxury font-bold text-[#1C1917] mt-0.5">
-                    ${monthlyPayment12.toLocaleString('es-MX')} <span className="text-sm font-sans font-normal text-[#78716C]">MXN/mes</span>
+                    ${monthlyPayment12.toLocaleString(language === 'en' ? 'en-US' : 'es-MX')} <span className="text-sm font-sans font-normal text-[#78716C]">{t.financing.perMonth}</span>
                   </div>
                 </div>
 
                 <div className="py-2 px-3 bg-white/80 rounded-md border border-[#E5D3B3] text-xs text-[#57534E] mb-4">
                   <div className="flex justify-between py-1 border-b border-[#F0EAE1]">
-                    <span>Inversión Total aprox:</span>
-                    <span className="font-semibold text-[#1C1917]">${totalInvestment.toLocaleString('es-MX')} MXN</span>
+                    <span>{t.financing.totalInvestmentApprox}</span>
+                    <span className="font-semibold text-[#1C1917]">${totalInvestment.toLocaleString(language === 'en' ? 'en-US' : 'es-MX')} MXN</span>
                   </div>
                   <div className="flex justify-between py-1 text-[#8C6D37] font-medium">
-                    <span>A 6 meses:</span>
-                    <span>${monthlyPayment6.toLocaleString('es-MX')} MXN/mes</span>
+                    <span>{t.financing.plan6Months}</span>
+                    <span>${monthlyPayment6.toLocaleString(language === 'en' ? 'en-US' : 'es-MX')} {t.financing.perMonth}</span>
                   </div>
                 </div>
 
                 {/* Cards Accepted logos text */}
                 <div className="text-[10px] text-[#78716C] leading-relaxed mb-4">
-                  Aceptamos todas las tarjetas bancarias: <br/>
-                  <strong className="text-[#44403C]">AMEX, BBVA, Santander, Citibanamex, Banorte, HSBC.</strong>
+                  {t.financing.acceptedCards}
                 </div>
               </div>
 
@@ -179,14 +182,14 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
                   className="w-full py-3.5 bg-[#1C1917] hover:bg-[#8C6D37] text-white text-xs uppercase tracking-widest font-semibold rounded-md transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>Aplicar para 12 MSI por WhatsApp</span>
+                  <span>{t.financing.applyWhatsappBtn}</span>
                 </button>
 
                 <button
                   onClick={onOpenBooking}
                   className="w-full py-2.5 text-xs font-semibold text-[#8C6D37] hover:underline"
                 >
-                  O agendar valoración presencial →
+                  {t.financing.orInPersonBtn}
                 </button>
               </div>
 
@@ -200,3 +203,4 @@ export const FinancingCalculator: React.FC<FinancingProps> = ({ onOpenBooking })
     </section>
   );
 };
+
